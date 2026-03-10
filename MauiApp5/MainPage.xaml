@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp5.MainPage">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1C1C1E" Offset="0.0"/>
+            <GradientStop Color="#3A3A3C" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <!-- Выбор города -->
+            <Frame BackgroundColor="#2C2C2E"
+                   CornerRadius="20"
+                   Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Picker x:Name="cityPicker"
+                            Title="Выберите город"
+                            TextColor="White"
+                            TitleColor="Gray"
+                            ItemsSource="{Binding Cities}" />
+
+                    <Entry x:Name="manualCityEntry"
+                           Placeholder="Введите новый город"
+                           PlaceholderColor="Gray"
+                           TextColor="White"
+                           Completed="OnCityEntered"/>
+
+                    <Button Text="Показать погоду"
+                            Clicked="OnGetForecastClicked"
+                            BackgroundColor="Grey"
+                            TextColor="White"
+                            CornerRadius="15"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Город -->
+            <Label x:Name="cityLabel"
+                   FontSize="34"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+ 
+            <Label x:Name="currentTempLabel"
+                   FontSize="90"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="currentConditionLabel"
+                   FontSize="20"
+                   TextColor="#D1D1D6"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="minMaxTodayLabel"
+                   FontSize="18"
+                   TextColor="#D1D1D6"
+                   HorizontalOptions="Center"/>
+
+            <BoxView HeightRequest="1"
+                     Color="#48484A"
+                     Margin="0,10"/>
+
+            <!-- Прогноз -->
+            <CollectionView x:Name="forecastCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="{Binding DayName}"
+                                   TextColor="White"
+                                   FontSize="18"/>
+
+                            <Image Grid.Column="1"
+                                   Source="{Binding Icon}"
+                                   WidthRequest="30"
+                                   HeightRequest="30"
+                                   Margin="15,0"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding TempRange}"
+                                   TextColor="White"
+                                   FontSize="18"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
